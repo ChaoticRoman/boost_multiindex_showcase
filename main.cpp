@@ -12,6 +12,7 @@ using std::string;
 using std::uint64_t;
 using std::vector;
 
+// This is the domain element we are going to store
 struct Employee {
   uint64_t id;
   string name;
@@ -20,7 +21,6 @@ struct Employee {
 
 // Tags to access indices
 struct by_id;
-struct by_name;
 struct by_position;
 
 #include <boost/multi_index/identity.hpp>
@@ -79,7 +79,7 @@ int main() {
   employees.insert(Employee{6, "Alice",   "HR"}); // same name, different id/position
   employees.insert(Employee{7, "Frank",   "Manager"});
 
-  cout << "All employees ids:\n";
+  cout << "All employees:\n";
   for (const auto &e: employees) {
     cout << e.id << " " <<  e.name << " " << e.position << "\n";
   }
@@ -90,7 +90,7 @@ int main() {
     cout << "  " << id << "\n";
   }
 
-  cout << "All Manager ids:\n";
+  cout << "\nAll Manager ids:\n";
   auto manager_ids = get_ids_by_position(employees, "Manager");
   for (auto id : manager_ids) {
     cout << "  " << id << "\n";
@@ -104,6 +104,11 @@ int main() {
   manager_ids = get_ids_by_position(employees, "Manager");
   for (auto id : manager_ids) {
     cout << "  " << id << "\n";
+  }
+
+  cout << "All employees:\n";
+  for (const auto &e: employees) {
+    cout << e.id << " " <<  e.name << " " << e.position << "\n";
   }
 
   // Try to remove an id that doesn't exist
